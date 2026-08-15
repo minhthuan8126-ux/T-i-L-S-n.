@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tỏi Lý Sơn - Đặc sản chính hiệu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* === CẤU HÌNH CƠ BẢN & MÀU SẮC === */
+:root {
+    --primary: #EAD8C0;
+    --primary-light: #f7f0e6;
+    --accent-1: #2B580C;
+    --accent-1-hover: #1e3f08;
+    --accent-2: #2C5E7A;
+    --btn-gold: #c8862b;
+    --btn-gold-hover: #a66c1f;
+    --text: #2B2B2B;
+    --bg-white: #ffffff;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Be Vietnam Pro', sans-serif;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    --shadow-hover: 0 18px 40px rgba(0,0,0,0.18);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background-color: #faf8f5;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    padding-top: 80px;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--accent-1);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 70px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--accent-2);
+    font-weight: 500;
+    margin-bottom: 40px;
+}
+
+/* === NÚT ĐẶT NGAY (VÀNG BO TRÒN) === */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--accent-1);
+    color: var(--bg-white);
+    border-radius: 30px;
+    font-weight: 600;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-cta {
+    background-color: var(--btn-gold);
+    padding: 16px 42px;
+    font-size: 1.15rem;
+    border-radius: 50px;
+    color: var(--bg-white);
+    box-shadow: 0 8px 25px rgba(200, 134, 43, 0.35);
+}
+
+.btn-cta:hover {
+    background-color: var(--btn-gold-hover);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(200, 134, 43, 0.45);
+}
+
+/* === MENU & LOGO ẢNH === */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    border: 2px solid var(--primary);
+}
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-1);
+}
+
+.logo-text span { color: var(--accent-2); }
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-weight: 500;
+    transition: var(--transition);
+    padding: 5px 0;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--accent-1);
+    border-bottom: 2px solid var(--accent-1);
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    border: none;
+    background: transparent;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+/* === HERO SECTION === */
+.hero {
+    padding: 100px 0;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: var(--text);
+}
+
+.hero h1 span { color: var(--accent-1); }
+
+.hero p.slogan {
+    font-size: 1.2rem;
+    color: var(--accent-2);
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+/* === DỊCH VỤ & HIỆU ỨNG RÊ CHUỘT === */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background-color: var(--bg-white);
+    border-radius: 16px;
+    padding: 35px 25px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(234, 216, 192, 0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent-1);
+}
+
+.card-price {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent-2);
+    margin: 15px 0;
+}
+
+/* === ĐÁNH GIÁ KHÁCH HÀNG === */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.review-card {
+    background: var(--bg-white);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--accent-1);
+    transition: var(--transition);
+}
+
+.review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.review-stars {
+    color: #f39c12;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+.review-text {
+    font-style: italic;
+    color: #444;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.review-author {
+    font-weight: 600;
+    color: var(--accent-2);
+    font-size: 0.9rem;
+}
+
+/* === GIỚI THIỆU === */
+.about-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-img img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+/* === FORM ĐẶT HÀNG & MAP === */
+.order-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.order-form-container {
+    background-color: var(--bg-white);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.map-container {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    height: 100%;
+    min-height: 400px;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* === FOOTER === */
+footer {
+    background-color: var(--text);
+    color: var(--primary);
+    padding: 50px 0 20px;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-logo-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.footer-logo-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* === RESPONSIVE MOBILE === */
+@media (max-width: 768px) {
+    .hamburger { display: flex; }
+
+    .nav-links {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-white);
+        flex-direction: column;
+        padding: 20px 30px;
+        gap: 15px;
+        transform: translateY(-150%);
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+        box-shadow: 0 10px 15px rgba(0,0,0,0.08);
+    }
+
+    .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .order-layout, .about-wrapper { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.2rem; }
+}
+.card { padding: 20px; }
+.card-image { width:100%; height:230px; object-fit:cover; border-radius:12px; margin-bottom:18px; }
+.card-price { color:#c8862b; }
+.price-note { font-size:.85rem; color:#777; margin-top:-8px; margin-bottom:16px; }
+.hero { position:relative; overflow:hidden; }
+.hero:before { content:""; position:absolute; inset:0; background:linear-gradient(rgba(247,240,230,.86),rgba(247,240,230,.9)), url('garlic3.png') center/cover; }
+.hero .container { position:relative; }
+.about-img img { height:420px; object-fit:cover; }
+.badge { display:inline-block; background:#c8862b; color:#fff; padding:6px 14px; border-radius:20px; font-size:.85rem; margin-bottom:12px; font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+<div class="container navbar">
+<a class="logo-container" href="#home">
+<img src="logo.png" class="logo-img" alt="Logo Tỏi Lý Sơn">
+<div class="logo-text">TỎI <span>LÝ SƠN</span></div>
+</a>
+<button class="hamburger" aria-label="Mở menu"><span></span><span></span><span></span></button>
+<ul class="nav-links">
+<li><a class="active" href="#home">Trang chủ</a></li>
+<li><a href="#products">Sản phẩm</a></li>
+<li><a href="#about">Giới thiệu</a></li>
+<li><a href="#reviews">Đánh giá</a></li>
+<li><a href="#order">Đặt hàng</a></li>
+</ul>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container">
+<h1>Đặc sản <span>Tỏi Lý Sơn</span></h1>
+<p class="slogan">Thơm nồng – Cay dịu – Ngọt hậu</p>
+<a class="btn btn-cta" href="#products">Xem giá sản phẩm</a>
+</div>
+</section>
+
+<section class="section" id="products">
+<div class="container">
+<h2 class="section-title">Sản phẩm & Giá bán</h2>
+<p class="section-subtitle">Giá tham khảo – có thể điều chỉnh theo sản phẩm và khối lượng thực tế</p>
+
+<div class="services-grid">
+<article class="card">
+<img class="card-image" src="garlic1.png" alt="Tỏi Lý Sơn">
+<span class="badge">Bán chạy</span>
+<h3>Tỏi Lý Sơn tuyển chọn</h3>
+<p>Tỏi củ đẹp, thơm nồng, phù hợp sử dụng hằng ngày.</p>
+<div class="card-price">120.000đ / 500g</div>
+<div class="price-note">Tương đương 240.000đ / 1kg</div>
+<a class="btn" href="#order">Đặt mua</a>
+</article>
+
+<article class="card">
+<img class="card-image" src="garlic2.png" alt="Tỏi cô đơn Lý Sơn">
+<span class="badge">Đặc sản</span>
+<h3>Tỏi cô đơn Lý Sơn</h3>
+<p>Tép tỏi nhỏ, tiện sử dụng, mang hương vị đặc trưng.</p>
+<div class="card-price">180.000đ / 250g</div>
+<div class="price-note">Sản phẩm tuyển chọn</div>
+<a class="btn" href="#order">Đặt mua</a>
+</article>
+
+<article class="card">
+<img class="card-image" src="garlic4.png" alt="Tỏi Lý Sơn làm quà">
+<span class="badge">Quà tặng</span>
+<h3>Combo đặc sản Lý Sơn</h3>
+<p>Phù hợp làm quà với cách đóng gói đẹp mắt.</p>
+<div class="card-price">250.000đ / hộp</div>
+<div class="price-note">Có thể thay đổi sản phẩm trong combo</div>
+<a class="btn" href="#order">Đặt mua</a>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="container about-wrapper">
+<div class="about-img"><img src="garlic3.png" alt="Hình ảnh Tỏi Lý Sơn"></div>
+<div>
+<h2 class="section-title" style="text-align:left">Tinh túy từ đảo Lý Sơn</h2>
+<p>Tỏi Lý Sơn được giới thiệu với hình ảnh thực tế, giúp khách hàng dễ dàng quan sát sản phẩm trước khi lựa chọn.</p>
+<br>
+<p><strong>✓ Thơm nồng đặc trưng</strong></p>
+<p><strong>✓ Hình ảnh sản phẩm rõ ràng</strong></p>
+<p><strong>✓ Giá bán hiển thị trực tiếp</strong></p>
+<br>
+<a href="#order" class="btn">Đặt hàng ngay</a>
+</div>
+</div>
+</section>
+
+<section class="section" id="reviews">
+<div class="container">
+<h2 class="section-title">Đánh giá khách hàng</h2>
+<div class="reviews-grid">
+<div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">“Tỏi củ đẹp, hình ảnh giống sản phẩm thực tế.”</p><div class="review-author">— Khách hàng</div></div>
+<div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">“Website hiển thị giá rõ ràng, dễ lựa chọn sản phẩm.”</p><div class="review-author">— Khách hàng</div></div>
+<div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">“Đóng gói phù hợp để mua dùng hoặc làm quà.”</p><div class="review-author">— Khách hàng</div></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="order">
+<div class="container">
+<h2 class="section-title">Đặt hàng</h2>
+<div class="order-layout">
+<div class="order-form-container">
+<form onsubmit="event.preventDefault(); alert('Cảm ơn bạn! Đơn hàng đã được ghi nhận.');">
+<div class="form-group"><label>Họ và tên</label><input required placeholder="Nhập họ và tên"></div>
+<div class="form-group"><label>Số điện thoại</label><input required placeholder="Nhập số điện thoại"></div>
+<div class="form-group">
+<label>Chọn sản phẩm</label>
+<select>
+<option>Tỏi Lý Sơn tuyển chọn – 120.000đ / 500g</option>
+<option>Tỏi cô đơn Lý Sơn – 180.000đ / 250g</option>
+<option>Combo đặc sản Lý Sơn – 250.000đ / hộp</option>
+</select>
+</div>
+<div class="form-group"><label>Số lượng / Ghi chú</label><textarea rows="4" placeholder="Nhập số lượng và yêu cầu khác"></textarea></div>
+<button class="btn btn-cta" type="submit">Gửi đơn hàng</button>
+</form>
+</div>
+<div class="about-img"><img src="garlic4.png" alt="Tỏi Lý Sơn" style="height:100%;min-height:400px;object-fit:cover"></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-content">
+<div>
+<div class="footer-logo-box">
+<img src="logo.png" class="footer-logo-img" alt="Logo Tỏi Lý Sơn">
+<h3 style="color:var(--primary)">TỎI LÝ SƠN</h3>
+</div>
+<p>Đặc sản mang hương vị biển đảo Lý Sơn.</p>
+</div>
+
+<div>
+<h3 style="color:var(--primary)">Liên hệ</h3>
+<p><strong>Minh Thuận</strong></p>
+<p>📞 SĐT: 0385175112</p>
+<p>📍 Đảo Lý Sơn, TP. Quảng Ngãi</p>
+</div>
+
+<div>
+<h3 style="color:var(--primary)">Kết nối với chúng tôi</h3>
+<p>📘 Facebook: Minh Thuận</p>
+<p>💬 Zalo: Minh Thuận</p>
+<p>📸 Instagram: Minh Thuận</p>
+</div>
+</div>
+
+<div class="footer-bottom">
+© 2026 Tỏi Lý Sơn – Đặc sản chính hiệu | Liên hệ: Minh Thuận – 0385175112
+</div>
+</div>
+</footer>
+
+<script>
+document.querySelector('.hamburger').onclick = () => document.querySelector('.nav-links').classList.toggle('active');
+document.querySelectorAll('.nav-links a').forEach(a => a.onclick = () => document.querySelector('.nav-links').classList.remove('active'));
+</script>
+</body>
+</html>
